@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarohi's Birthday Magic ✨</title>
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --glass: rgba(255, 255, 255, 0.8);
+            --accent: #ff4d6d;
+            --text-color: #590d22;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        /* Falling Petals Animation */
+        .petal {
+            position: absolute;
+            background-color: #ffb3c1;
+            border-radius: 150% 0 150% 0;
+            animation: fall 10s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .main-slider {
+            display: flex;
+            width: 1500vw;
+            height: 100vh;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            border: 2px solid white;
+            text-align: center;
+            max-width: 80%;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+        p { color: var(--text-color); font-size: 1.3rem; line-height: 1.6; font-style: italic; }
+
+        .btn-container {
+            position: fixed;
+            bottom: 50px;
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover { transform: scale(1.05); background: #ff758f; }
+
+        .couple-footer {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-slider" id="slider">
+        </div>
+
+    <div class="btn-container">
+        <button id="prev" onclick="changePage(-1)">← Back</button>
+        <button id="next" onclick="changePage(1)">Next Page ✨</button>
+    </div>
+
+    <script>
+        const birthdayStory = [
+            { t: "Hello My Aarohi ❤️", p: "Aaj ka din mere liye sabse bada tyohaar hai, kyunki aaj tumhari entry hui thi is duniya mein!" },
+            { t: "The Most Beautiful Girl 🌸", p: "Duniya ki saari khoobsurti ek taraf, aur tumhari vo pyari si muskan ek taraf." },
+            { t: "My Best Friend 🤝", p: "Sonu ke paas sab kuch ho sakta hai, par tumhare bina sab kuch adhoora hai." },
+            { t: "Page 4: Special Wishes ✨", p: "Main chahta hoon tumhari har wish poori ho, chahe vo kitni bhi badi kyun na ho." },
+            { t: "Tujh Mein Rab Dikhta Hai 🙏", p: "Sach mein Aarohi, tumhare hone se meri life mein sukoon hai." },
+            { t: "Page 6: No More Fights 🤫", p: "Chalo aaj ke liye promise karta hoon, main tumhe bilkul nahi pareshan karunga!" },
+            { t: "The Smartest Girl 🧠", p: "Tumhare dimag aur tumhari baaton ka fan hoon main." },
+            { t: "Our Future 🏠", p: "Ek din hum dono bohot saari travel karenge aur dher saari yaadein banayenge." },
+            { t: "Page 9: Stay Magical ✨", p: "Tum jaise ho, waise hi rehna. Kabhi kisi ke liye mat badalna." },
+            { t: "Always Supporting 🛡️", p: "Duniya khilaaf ho jaye, par Sonu hamesha Aarohi ke saath khada rahega." },
+            { t: "You Deserve The Best 💎", p: "Is birthday par main bas tumhari khushi maangta hoon." },
+            { t: "Page 12: My Sunshine ☀️", p: "Mere dark days mein tum meri roshni banti ho." },
+            { t: "Pure Soul 💖", p: "Aarohi, tumhara dil bilkul saaf hai, aur yahi tumhari sabse badi taqat hai." },
+            { t: "Almost There... 🌹", p: "Pata hai tum thak gayi hogi click karte karte, par mera pyaar kabhi khatam nahi hoga." },
+            { t: "Happy Birthday Love! 🎂", p: "I LOVE YOU AAROHI! <br> Chalo ab cake kaatne ki taiyari karte hain! <br><br> <span class='couple-footer'>Forever Yours, Sonu ❤️</span>" }
+        ];
+
+        const slider = document.getElementById('slider');
+        let currentIdx = 0;
+
+        // Create Petals
+        for(let i=0; i<30; i++) {
+            let petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = petal.style.height = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(petal);
+        }
+
+        // Create Pages
+        birthdayStory.forEach((page, i) => {
+            const pageDiv = document.createElement('div');
+            pageDiv.className = 'page';
+            pageDiv.innerHTML = `
+                <div class="card">
+                    <small style="color:#aaa">${i+1}/15</small>
+                    <h1>${page.t}</h1>
+                    <p>${page.p}</p>
+                </div>
+            `;
+            slider.appendChild(pageDiv);
+        });
+
+        function changePage(dir) {
+            currentIdx = Math.max(0, Math.min(14, currentIdx + dir));
+            slider.style.transform = `translateX(-${currentIdx * 100}vw)`;
+            document.getElementById('prev').style.display = currentIdx === 0 ? 'none' : 'block';
+            if(currentIdx === 14) document.getElementById('next').innerText = "Finish with Love ❤️";
+            else document.getElementById('next').innerText = "Next Page ✨";
+        }
+        changePage(0);
+    </script>
+</body>
+</html>
